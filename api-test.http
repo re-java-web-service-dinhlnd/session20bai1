@@ -1,0 +1,40 @@
+### 1. Dang nhap - Lay Access Token va Refresh Token
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Goi API nghiep vu voi Access Token hop le
+GET http://localhost:8080/api/employees/profile
+Authorization: Bearer {{access_token}}
+
+### 3. Goi API lay danh sach nhan vien
+GET http://localhost:8080/api/employees
+Authorization: Bearer {{access_token}}
+
+### 4. Co tinh dung token het han hoac sai -> 401
+GET http://localhost:8080/api/employees/profile
+Authorization: Bearer invalid_or_expired_token_here
+
+### 5. Dung Refresh Token de lay Access Token moi
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refresh_token}}"
+}
+
+### 6. Goi API nghiep vu voi Access Token moi
+GET http://localhost:8080/api/employees/profile
+Authorization: Bearer {{new_access_token}}
+
+### 7. Dang xuat - Thu hoi tat ca token
+POST http://localhost:8080/api/auth/logout
+Authorization: Bearer {{access_token}}
+
+### 8. Goi lai API bang token cu sau khi dang xuat -> 401
+GET http://localhost:8080/api/employees/profile
+Authorization: Bearer {{access_token}}
